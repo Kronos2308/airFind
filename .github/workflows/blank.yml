@@ -16,7 +16,6 @@ jobs:
       - name: Deploy Keys
         run: |
           7za x keys.7z -p${{ secrets.MASTER }}
-          ls keys
 
       - name: Pull latest image
         run: docker pull dadoum/anisette-v3-server:latest
