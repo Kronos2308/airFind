@@ -1,0 +1,56 @@
+name: Anisette Server Deployment
+
+on:
+  workflow_dispatch:  # Ejecución manual
+  schedule:
+    - cron: "*/10 * * * *"
+
+jobs:
+  deploy-anisette:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        
+      - name: Deploy Keys
+        run: |
+          mkdir keys
+          echo ${{ secrets.TEST_AUTH }} | base64 -d > ./keys/auth.json
+
+      - name: Write all _key secrets
+        env:
+          $TEST_KEY: ${{ secrets.TEST_KEY }}
+          $FLIPPER_KEY: ${{ secrets.FLIPPER_KEY }}
+        run: |
+          python3 keys_write.py --output ./keys
+
+      - name: Create Docker network
+        run: docker network create mh-network
+
+      - name: Pull latest image
+        run: docker pull dadoum/anisette-v3-server:latest
+
+      - name: Run Anisette container
+        run: |
+          docker run -d \
+            --restart always \
+            --name anisette \
+            -p 6969:6969 \
+            --volume anisette-v3_data:/home/Alcoholic/.config/anisette-v3/lib/ \
+            --network mh-network \
+            dadoum/anisette-v3-server:latest
+
+      - name: Verify deployment
+        run: |
+          docker ps -a | grep anisette
+          docker logs anisette
+
+      - name: python Deploy
+        run: |
+          python3 -m pip install -r requirements.txt
+
+      - name: python FindMy
+        run: |
+          python3 request_reports.py
+          ${{ secrets.LOGER }}
