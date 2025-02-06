@@ -22,6 +22,7 @@ jobs:
         env:
           $TEST_KEY: ${{ secrets.TEST_KEY }}
           $FLIPPER_KEY: ${{ secrets.FLIPPER_KEY }}
+          $COIN_KEY: ${{ secrets.COIN_KEY }}
         run: |
           python3 keys_write.py --output ./keys
 
