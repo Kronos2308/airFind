@@ -15,27 +15,15 @@ jobs:
         
       - name: Deploy Keys
         run: |
-          7za 
-          mkdir keys
-          echo ${{ secrets.TEST_AUTH }} | base64 -d > ./keys/auth.json
-          False
-
-      - name: Write all _key secrets
-        env:
-          $TEST_KEY: ${{ secrets.TEST_KEY }}
-          $FLIPPER_KEY: ${{ secrets.FLIPPER_KEY }}
-          $COIN_KEY: ${{ secrets.COIN_KEY }}
-        run: |
-          python3 keys_write.py --output ./keys
-
-      - name: Create Docker network
-        run: docker network create mh-network
+          7za x keys.7z -p${{ secrets.MASTER }}
+          ls keys
 
       - name: Pull latest image
         run: docker pull dadoum/anisette-v3-server:latest
 
       - name: Run Anisette container
         run: |
+          docker network create mh-network
           docker run -d \
             --restart always \
             --name anisette \
@@ -49,11 +37,11 @@ jobs:
           docker ps -a | grep anisette
           docker logs anisette
 
-      - name: python Deploy
+      - name: Python Prepare
         run: |
           python3 -m pip install -r requirements.txt
 
-      - name: python FindMy
+      - name: Python FindMy
         run: |
           python3 request_reports.py
           ${{ secrets.LOGER }}
