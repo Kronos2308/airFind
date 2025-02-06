@@ -146,8 +146,8 @@ if __name__ == "__main__":
         print(f'{len(ordered)} reports used.')
         ordered.sort(key=lambda item: item.get('timestamp'))
         #for rep in ordered: print(rep)
-        print(f'found:   {list(found)}')
-        print(f'missing: {[key for key in names.values() if key not in found]}')
+        # print(f'found:   {list(found)}')
+        # print(f'missing: {[key for key in names.values() if key not in found]}')
 
         lastloc = ordered[len(ordered)-1]['goog']
 
