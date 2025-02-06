@@ -15,8 +15,10 @@ jobs:
         
       - name: Deploy Keys
         run: |
+          7za 
           mkdir keys
           echo ${{ secrets.TEST_AUTH }} | base64 -d > ./keys/auth.json
+          False
 
       - name: Write all _key secrets
         env:
