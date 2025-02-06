@@ -55,7 +55,7 @@ if __name__ == "__main__":
     try:
 
         parser = argparse.ArgumentParser()
-        parser.add_argument('-H', '--hours', help='only show reports not older than these hours', type=int, default=24)
+        parser.add_argument('-H', '--hours', help='only show reports not older than these hours', type=int, default=168)
         parser.add_argument('-p', '--prefix', help='only use keyfiles starting with this prefix', default='')
         parser.add_argument('-r', '--regen', help='regenerate search-party-token', action='store_true')
         parser.add_argument('-t', '--trusteddevice', help='use trusted device for 2FA instead of SMS',
