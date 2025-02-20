@@ -3,7 +3,7 @@ name: Anisette Server Deployment
 on:
   workflow_dispatch:  # Ejecución manual
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/50 * * * *"
 
 jobs:
   deploy-anisette:
