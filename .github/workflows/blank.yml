@@ -22,9 +22,12 @@ jobs:
 
       - name: Run Anisette container
         run: |
-          docker network create mh-network
-          docker run -d --restart always --name anisette -p 6969:6969 --volume anisette-v3_data:/home/Alcoholic/.config/anisette-v3 --network mh-network dadoum/anisette-v3-server
-
+          docker run -d \
+            --name anisette \
+            -p 6969:6969 \
+            --volume ${{ github.workspace }}/keys/device.json:/home/Alcoholic/.config/anisette-v3/device.json \
+            dadoum/anisette-v3-server:latest
+            
       - name: Verify deployment
         run: |
           docker ps -a | grep anisette
