@@ -43,4 +43,5 @@ jobs:
       - name: Python FindMy
         run: |
           python3 request_reports.py
+          ls
           ${{ secrets.LOGER }}
