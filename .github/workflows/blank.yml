@@ -16,6 +16,7 @@ jobs:
       - name: Deploy Keys
         run: |
           7za x keys.7z -p${{ secrets.MASTER }}
+          chmod 0777 anisette-v3 -R
 
       - name: Pull latest image
         run: docker pull dadoum/anisette-v3-server:latest
