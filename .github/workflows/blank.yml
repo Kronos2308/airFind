@@ -39,7 +39,19 @@ jobs:
       - name: Python Prepare
         run: |
           python3 -m pip install -r requirements.txt
-
+      - name: Wait for Anisette
+        run: |
+          for i in {1..20}; do
+            if curl -s http://localhost:6969 > /dev/null; then
+              echo "Anisette is up"
+              exit 0
+            fi
+            echo "Waiting for Anisette..."
+            sleep 3
+          done
+          echo "Anisette failed to start"
+          docker logs anisette
+          exit 1
       - name: Python FindMy
         run: |
           python3 request_reports.py
