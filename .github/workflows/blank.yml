@@ -22,6 +22,7 @@ jobs:
 
       - name: Run Anisette container
         run: |
+          docker network create mh-network
           docker run -d \
             --restart always \
             --name anisette \
