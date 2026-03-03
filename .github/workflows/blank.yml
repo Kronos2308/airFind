@@ -16,6 +16,7 @@ jobs:
       - name: Deploy Keys
         run: |
           7za x keys.7z -p${{ secrets.MASTER }}
+          chmod 644 keys/device.json
 
       - name: Pull latest image
         run: docker pull dadoum/anisette-v3-server:latest
@@ -38,7 +39,7 @@ jobs:
           python3 -m pip install -r requirements.txt
       - name: Wait for Anisette
         run: |
-          for i in {1..20}; do
+          for i in {1..30}; do
             if curl -s http://localhost:6969 > /dev/null; then
               echo "Anisette is up"
               curl http://localhost:6969
