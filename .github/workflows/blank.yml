@@ -16,7 +16,6 @@ jobs:
       - name: Deploy Keys
         run: |
           7za x keys.7z -p${{ secrets.MASTER }}
-          chmod 644 keys/device.json
 
       - name: Pull latest image
         run: docker pull dadoum/anisette-v3-server:latest
@@ -24,9 +23,11 @@ jobs:
       - name: Run Anisette container
         run: |
           docker run -d \
+            --restart always \
             --name anisette \
             -p 6969:6969 \
-            --volume ${{ github.workspace }}/keys/device.json:/home/Alcoholic/.config/anisette-v3/device.json \
+            --volume ${{ github.workspace }}/anisette-v3:/home/Alcoholic/.config/anisette-v3 \
+            --network mh-network \
             dadoum/anisette-v3-server:latest
             
       - name: Verify deployment
