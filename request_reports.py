@@ -38,6 +38,7 @@ def decode_tag(data):
 
 def getAuth(regenerate=False, second_factor='sms'):
     CONFIG_PATH = os.path.dirname(os.path.realpath(__file__)) + "/keys/auth.json"
+    print(CONFIG_PATH)
     if os.path.exists(CONFIG_PATH) and not regenerate:
         with open(CONFIG_PATH, "r") as f:
             j = json.load(f)
@@ -95,6 +96,9 @@ if __name__ == "__main__":
                                        second_factor='trusted_device' if args.trusteddevice else 'sms'),
                           headers=generate_anisette_headers(),
                           json=data)
+                          
+        print(r)
+        print(r.content)
         res = json.loads(r.content.decode())['results']
         print(f'{r.status_code}: {len(res)} reports received.')
 
