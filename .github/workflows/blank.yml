@@ -13,48 +13,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         
-      - name: Deploy Keys
+      - name: Deploy Run
         run: |
           7za x keys.7z -p${{ secrets.MASTER }}
-          chmod 0777 anisette-v3 -R
-
-      - name: Pull latest image
-        run: docker pull dadoum/anisette-v3-server:latest
-
-      - name: Run Anisette container
-        run: |
-          docker network create mh-network
-          docker run -d \
-            --restart always \
-            --name anisette \
-            -p 6969:6969 \
-            --volume ${{ github.workspace }}/anisette-v3:/home/Alcoholic/.config/anisette-v3 \
-            --network mh-network \
-            dadoum/anisette-v3-server:latest
-            
-      - name: Verify deployment
-        run: |
-          docker ps -a | grep anisette
-          docker logs anisette
-
-      - name: Python Prepare
-        run: |
-          python3 -m pip install -r requirements.txt
-      - name: Wait for Anisette
-        run: |
-          for i in {1..30}; do
-            if curl -s http://localhost:6969 > /dev/null; then
-              echo "Anisette is up"
-              curl http://localhost:6969
-              exit 0
-            fi
-            echo "Waiting for Anisette..."
-            sleep 3
-          done
-          echo "Anisette failed to start"
-          docker logs anisette
-          exit 1
-      - name: Python FindMy
-        run: |
-          python3 request_reports.py
-          ${{ secrets.LOGER }}
+          chmod +x deploy.sh
+          ./deploy.sh          
