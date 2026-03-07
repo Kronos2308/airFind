@@ -68,6 +68,7 @@ if __name__ == "__main__":
 
         privkeys = {}
         names = {}
+        res = []
         for keyfile in glob.glob(os.path.dirname(os.path.realpath(__file__)) + '/keys/' + args.prefix + '*.keys'):
             # read key files generated with generate_keys.py
             with open(keyfile) as f:
@@ -87,20 +88,26 @@ if __name__ == "__main__":
                 else:
                     print(f"Couldn't find key pair in {keyfile}")
 
-        unixEpoch = int(datetime.datetime.now().timestamp())
-        startdate = unixEpoch - (60 * 60 * 60 * args.hours)
-        data = {"search": [{"startDate": startdate * 1000, "endDate": unixEpoch * 1000, "ids": list(names.keys())}]}
+        for key in names.keys():
+            #print([key])
+            unixEpoch = int(datetime.datetime.now().timestamp())
+            startdate = unixEpoch - (60 * 60 * 60 * args.hours)
+            data = {"search": [{"startDate": startdate * 1000, "endDate": unixEpoch * 1000, "ids": [key]}]}
+            # print(data)
+            r = requests.post("https://gateway.icloud.com/acsnservice/fetch",
+                              auth=getAuth(regenerate=args.regen,
+                                           second_factor='trusted_device' if args.trusteddevice else 'sms'),
+                              headers=generate_anisette_headers(),
+                              json=data)
+                              
+            # print(r)
+            # print(r.content)
+            dat = json.loads(r.content.decode())['results']
+            res.extend(dat)
+            print(f'{r.status_code}: {len(dat)} reports received.')
 
-        r = requests.post("https://gateway.icloud.com/acsnservice/fetch",
-                          auth=getAuth(regenerate=args.regen,
-                                       second_factor='trusted_device' if args.trusteddevice else 'sms'),
-                          headers=generate_anisette_headers(),
-                          json=data)
-                          
-        # print(r)
-        # print(r.content)
-        res = json.loads(r.content.decode())['results']
-        print(f'{r.status_code}: {len(res)} reports received.')
+        #print(res)
+        print(f'{len(res)} reports received in Total.')
 
         ordered = []
         found = set()
