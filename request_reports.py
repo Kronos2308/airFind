@@ -108,7 +108,6 @@ if __name__ == "__main__":
 
         #print(res)
         print(f'{len(res)} reports received in Total.')
-
         ordered = []
         found = set()
 
@@ -150,7 +149,7 @@ if __name__ == "__main__":
 
                 # SQL Injection Mitigation
                 query = "INSERT OR REPLACE INTO reports VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
-                parameters = (names[report['id']], timestamp, report['datePublished'], report['payload'], report['id'],
+                parameters = (names[report['id']], timestamp, tag['isodatetime'], report['payload'], report['id'],
                               report['statusCode'], str(tag['lat']), str(tag['lon']), tag['conf'])
                 sq3.execute(query, parameters)
 
