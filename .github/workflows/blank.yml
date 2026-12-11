@@ -1,6 +1,7 @@
 name: Anisette Server Deployment
 
 on:
+  push:
   workflow_dispatch:  # Ejecución manual
   schedule:
     - cron: "0 */1 * * *"
