@@ -1,4 +1,4 @@
-# airFind Icloud
+# airFind iCloud
 
 ### **Automating Location Requests, Using GitHub Actions and Anisette Server**  
 
